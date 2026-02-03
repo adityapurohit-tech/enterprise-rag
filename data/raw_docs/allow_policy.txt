@@ -1,0 +1,21 @@
+POLICY DOCUMENT – SAMPLE ALLOW POLICY
+
+Policy Name: Standard Health Insurance Policy
+Insurer: Example Insurance Co.
+
+Policy Start Date:
+The policy start date is 01 January 2024. Coverage becomes effective from this date.
+
+Waiting Period:
+All benefits under this policy are subject to a standard waiting period of 30 days from the policy start date.
+
+Conditions:
+Coverage is provided only if premiums are paid on time and the policy is active. Claims are subject to verification and policy terms.
+
+Exclusions:
+Expenses related to cosmetic procedures, experimental treatments, and self-inflicted injuries are not covered.
+
+Limits:
+The maximum coverage limit under this policy is up to INR 5,00,000 per policy year.
+
+End of Document
