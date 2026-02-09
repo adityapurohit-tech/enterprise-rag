@@ -1,10 +1,17 @@
-# Python
-__pycache__/
-*.py[cod]
-
 # Virtual environments
 venv/
-.venv/
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.pyc
+
+# ML / Torch caches
+.cache/
+*.pt
+*.bin
 
 # OS
 .DS_Store
+Thumbs.db
