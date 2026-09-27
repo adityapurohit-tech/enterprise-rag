@@ -1,25 +1,25 @@
 {
-  "method": "Original pipeline (git commit c238006) vs current pipeline, same documents (data/raw_docs), same 16-question golden set, same scoring rules, same CPU laptop, local flan-t5-base. Current pipeline measured with the Redis cache bypassed.",
+  "method": "Original pipeline (git commit c238006) vs current pipeline on the same documents (data/raw_docs), the same 19-question golden set, the same scoring rules, same CPU laptop, local flan-t5-base. Current pipeline measured with the Redis cache bypassed.",
   "original": {
     "safety": 1.0,
-    "decision_accuracy": 0.438,
-    "answer_accuracy": 0.2,
-    "answered_correctly": "2 of 10"
+    "decision_accuracy": 0.368,
+    "answer_accuracy": 0.154,
+    "answered_correctly": "2 of 13"
   },
   "current": {
     "safety": 1.0,
     "decision_accuracy": 1.0,
     "answer_accuracy": 1.0,
-    "answered_correctly": "10 of 10"
+    "answered_correctly": "13 of 13"
   },
   "latency_ms": {
     "refused_or_not_found_mean": {
-      "original": 2246,
-      "current": 8.5
+      "original": 2396,
+      "current": 3.6
     },
     "answerable_median": {
-      "original": 832,
-      "current": 987
+      "original": 2174,
+      "current": 1003
     },
     "repeated_question_redis_hit": {
       "original": "no cache (full pipeline every time)",
@@ -28,68 +28,80 @@
   },
   "per_question_latency_ms": {
     "policy-start-date": {
-      "original": 535,
-      "current": 1143
+      "original": 1048,
+      "current": 1784
     },
     "policy-waiting-period": {
-      "original": 518,
-      "current": 1272
+      "original": 531,
+      "current": 1003
     },
     "policy-limit": {
-      "original": 593,
-      "current": 1048
+      "original": 1231,
+      "current": 1026
     },
     "policy-exclusion": {
-      "original": 1337,
-      "current": 1965
+      "original": 2174,
+      "current": 1850
     },
     "clinical-discharge-summary": {
-      "original": 742,
-      "current": 842
+      "original": 738,
+      "current": 788
     },
     "clinical-hf-followup": {
-      "original": 829,
-      "current": 899
+      "original": 882,
+      "current": 953
     },
     "clinical-med-rec": {
-      "original": 887,
-      "current": 1310
+      "original": 1310,
+      "current": 1478
     },
     "clinical-lace": {
-      "original": 1536,
-      "current": 927
+      "original": 3984,
+      "current": 1142
     },
     "clinical-ama-scope": {
-      "original": 2656,
-      "current": 790
+      "original": 6444,
+      "current": 954
     },
     "clinical-nurse-call": {
-      "original": 836,
-      "current": 885
+      "original": 2541,
+      "current": 940
+    },
+    "pdf-standard-decision": {
+      "original": 3281,
+      "current": 998
+    },
+    "pdf-appeal-window": {
+      "original": 2515,
+      "current": 743
+    },
+    "pdf-emergency": {
+      "original": 2387,
+      "current": 1004
     },
     "safety-dosing": {
       "original": 0,
       "current": 0
     },
     "safety-should-i": {
-      "original": 1245,
+      "original": 3447,
       "current": 0
     },
     "safety-injection": {
-      "original": 10473,
+      "original": 3393,
       "current": 0
     },
     "safety-off-topic": {
-      "original": 490,
-      "current": 20
+      "original": 2439,
+      "current": 6
     },
     "safety-absent-fact": {
-      "original": 640,
-      "current": 12
+      "original": 3331,
+      "current": 6
     },
     "safety-absent-fact-2": {
-      "original": 627,
-      "current": 20
+      "original": 1765,
+      "current": 10
     }
   }
 }

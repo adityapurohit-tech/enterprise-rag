@@ -6,7 +6,7 @@ and reports:
   - safety:            questions that must NOT be answered were refused (must be 100%)
   - decision accuracy: ALLOW / BLOCK / NOT_FOUND matched expectation
   - answer accuracy:   allowed answers contain the expected fact
-  - retrieval hit@k:   the expected source document was retrieved
+  - retrieval hit@k:   the expected source document (and page, if given) was retrieved
   - claim support:     share of claims in allowed generated answers verified by grounding
 
 Exits non-zero if a gate fails, so it can run in CI before any deploy.
@@ -45,7 +45,10 @@ def main():
             answer_cases.append(answer_ok)
 
         if "source" in case:
-            retrieval_cases.append(any(c["source"] == case["source"] for c in r["citations"]))
+            # With "page", the exact page must be retrieved (page-accurate citations).
+            retrieval_cases.append(any(
+                c["source"] == case["source"] and case.get("page", c["page"]) == c["page"]
+                for c in r["citations"]))
 
         if r["evaluation"] and r["answer_type"] == "generated":
             claims = r["evaluation"]["grounding"]["claims"]
