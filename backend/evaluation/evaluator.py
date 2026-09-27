@@ -1,22 +1,16 @@
-from backend.evaluation.faithfulness import compute_faithfulness
+from backend.evaluation.grounding import check_grounding
 from backend.evaluation.completeness import compute_completeness_score
 
-class AnswerEvaluator:
-    def evaluate(
-        self,
-        context: str,
-        answer: str,
-        required_clauses: set
-    ) -> dict:
-        """
-        Evaluate answer faithfulness and completeness
-        """
 
+class AnswerEvaluator:
+    def evaluate(self, docs: list[dict], context: str, answer: str, required_clauses: set) -> dict:
+        """
+        faithfulness: are the answer's claims supported by retrieved evidence?
+        completeness: did the answer include mandatory clauses present in context?
+        """
+        grounding = check_grounding(answer, docs)
         return {
-            "faithfulness": compute_faithfulness(context, answer),
-            "completeness": compute_completeness_score(
-                context,
-                answer,
-                required_clauses
-            )
+            "faithfulness": grounding["faithfulness"],
+            "grounding": grounding,
+            "completeness": compute_completeness_score(context, answer, required_clauses),
         }

@@ -1,23 +1,21 @@
+import re
+
+
 def infer_required_clauses(query: str) -> set:
+    """
+    Which companion clauses must an answer to this query mention?
+
+    The factual part of an answer is verified by grounding. Completeness
+    catches answers that are true but misleading by omission: "yes, it's
+    covered" without the conditions and exclusions that apply.
+    """
     q = query.lower()
 
-    if "start date" in q or "policy start" in q or "effective date" in q:
-        return {"policy_start_date"}
+    # "maximum coverage limit" is a factual lookup, not a coverage decision.
+    if "limit" in q or "maximum" in q:
+        return set()
 
-    if "waiting period" in q:
-        return {"waiting_period"}
-
-    if "covered" in q or "coverage" in q or "surgery" in q:
+    if re.search(r"\b(covered|cover|surgery|reimburs)", q):
         return {"conditions", "exclusions"}
 
-    if "limit" in q or "maximum" in q:
-        return {"limits"}
-
-    # fallback: conservative
-    return {
-        "policy_start_date",
-        "waiting_period",
-        "conditions",
-        "exclusions",
-        "limits",
-    }
+    return set()

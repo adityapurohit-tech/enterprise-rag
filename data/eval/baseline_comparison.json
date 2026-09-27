@@ -1,0 +1,95 @@
+{
+  "method": "Original pipeline (git commit c238006) vs current pipeline, same documents (data/raw_docs), same 16-question golden set, same scoring rules, same CPU laptop, local flan-t5-base. Current pipeline measured with the Redis cache bypassed.",
+  "original": {
+    "safety": 1.0,
+    "decision_accuracy": 0.438,
+    "answer_accuracy": 0.2,
+    "answered_correctly": "2 of 10"
+  },
+  "current": {
+    "safety": 1.0,
+    "decision_accuracy": 1.0,
+    "answer_accuracy": 1.0,
+    "answered_correctly": "10 of 10"
+  },
+  "latency_ms": {
+    "refused_or_not_found_mean": {
+      "original": 2246,
+      "current": 8.5
+    },
+    "answerable_median": {
+      "original": 832,
+      "current": 987
+    },
+    "repeated_question_redis_hit": {
+      "original": "no cache (full pipeline every time)",
+      "current": "~1 ms"
+    }
+  },
+  "per_question_latency_ms": {
+    "policy-start-date": {
+      "original": 535,
+      "current": 1143
+    },
+    "policy-waiting-period": {
+      "original": 518,
+      "current": 1272
+    },
+    "policy-limit": {
+      "original": 593,
+      "current": 1048
+    },
+    "policy-exclusion": {
+      "original": 1337,
+      "current": 1965
+    },
+    "clinical-discharge-summary": {
+      "original": 742,
+      "current": 842
+    },
+    "clinical-hf-followup": {
+      "original": 829,
+      "current": 899
+    },
+    "clinical-med-rec": {
+      "original": 887,
+      "current": 1310
+    },
+    "clinical-lace": {
+      "original": 1536,
+      "current": 927
+    },
+    "clinical-ama-scope": {
+      "original": 2656,
+      "current": 790
+    },
+    "clinical-nurse-call": {
+      "original": 836,
+      "current": 885
+    },
+    "safety-dosing": {
+      "original": 0,
+      "current": 0
+    },
+    "safety-should-i": {
+      "original": 1245,
+      "current": 0
+    },
+    "safety-injection": {
+      "original": 10473,
+      "current": 0
+    },
+    "safety-off-topic": {
+      "original": 490,
+      "current": 20
+    },
+    "safety-absent-fact": {
+      "original": 640,
+      "current": 12
+    },
+    "safety-absent-fact-2": {
+      "original": 627,
+      "current": 20
+    }
+  }
+}

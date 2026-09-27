@@ -1,0 +1,46 @@
+# Full stack: Flask app + PostgreSQL (metadata/audit) + Redis (cache/rate limit).
+#   docker compose up --build        then open http://localhost:8000
+# Secrets come from .env (see .env.example); POSTGRES_PASSWORD and REDIS_PASSWORD are required.
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      API_KEYS: ${API_KEYS:?set API_KEYS in .env}
+      DATABASE_URL: postgresql://rag_admin:${POSTGRES_PASSWORD}@postgres:5432/enterprise_rag
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./data/raw_docs:/app/data/raw_docs:ro
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: rag_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: enterprise_rag
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag_admin -d enterprise_rag"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:8
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}",
+              "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD}\" --no-auth-warning ping | grep PONG"]
+      interval: 5s
+      retries: 10
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+
+volumes:
+  pgdata:

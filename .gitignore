@@ -2,6 +2,7 @@
 venv/
 .env
 .env.*
+!.env.example
 
 # Python cache
 __pycache__/
@@ -15,3 +16,10 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# Generated artefacts
+data/index/
+data/eval/last_report.json
+logs/
+security_audit.log
+.pytest_cache/

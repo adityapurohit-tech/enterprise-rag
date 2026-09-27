@@ -1,10 +1,32 @@
-fastapi
-uvicorn
+# API
+flask
+flask-sock
+simple-websocket
+python-dotenv
+gunicorn; sys_platform != "win32"
+
+# Cache + rate limiting
+redis
+
+# Database (document metadata + audit trail)
+psycopg[binary]
+psycopg_pool
+
+# Retrieval
 sentence-transformers
+faiss-cpu
+rank-bm25
+langchain-text-splitters
+numpy
+
+# Generation (local by default; anthropic only for LLM_BACKEND=claude)
 transformers
 torch
-scikit-learn
+sentencepiece
+anthropic
+
+# Ingestion
 pymupdf
-rank-bm25
-numpy
-pydantic
+
+# Tests
+pytest

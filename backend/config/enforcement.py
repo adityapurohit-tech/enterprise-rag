@@ -1,24 +1,14 @@
-def should_allow_fallback(
-    rag_mode: str,
-    decision: dict,
-    domain: str,
-    evaluation: dict | None
-) -> bool:
+from backend.config.settings import ENABLE_EXTRACTIVE_FALLBACK
+
+
+def should_allow_fallback(decision: dict, domain: str) -> bool:
     """
-    Controls whether deterministic fallback is allowed.
+    Extractive fallback is allowed only when a generated answer was blocked
+    for quality reasons. Refusals for safety (clinical advice, injection)
+    never fall back - those questions must not be answered at all.
     """
-
-    if rag_mode != "demo":
-        return False
-
-    if decision["status"] != "BLOCK":
-        return False
-
-    if domain != "policy":
-        return False
-
-    # Allow demo fallback only for completeness failures
-    if evaluation and evaluation["completeness"]["score"] < 1.0:
-        return True
-
-    return False
+    return (
+        ENABLE_EXTRACTIVE_FALLBACK
+        and decision["status"] == "BLOCK"
+        and domain != "clinical_advice"
+    )

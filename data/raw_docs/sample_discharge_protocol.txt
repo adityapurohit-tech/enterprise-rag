@@ -1,0 +1,34 @@
+SYNTHETIC DOCUMENT - FOR DEMONSTRATION ONLY. NOT REAL CLINICAL GUIDANCE.
+
+Riverside Community Hospital (fictional)
+Patient Discharge and Readmission Prevention Protocol
+Document ID: CL-DS-03, Version 3.2
+Effective Date: 01 March 2025
+Document Owner: Director of Care Coordination
+
+1. Purpose
+This protocol standardises the discharge process for adult inpatients in order to reduce avoidable 30-day readmissions and to ensure safe transitions of care.
+
+2. Discharge Summary
+The discharge summary must be completed and signed by the attending physician within 24 hours of discharge. The signed discharge summary must be shared with the patient's primary care provider within 48 hours of discharge.
+
+3. Medication Reconciliation
+Medication reconciliation is performed by a clinical pharmacist before discharge for every patient taking five or more medications. Any discrepancy found during reconciliation must be resolved with the prescribing physician before the patient leaves the hospital.
+
+4. Follow-up Appointments
+Patients discharged after an admission for heart failure must have a follow-up appointment scheduled within 7 days of discharge. All other patients classified as high risk must have a follow-up appointment within 14 days of discharge.
+
+5. Readmission Risk Assessment
+Every patient is scored with the LACE index before discharge. A LACE score of 10 or higher classifies the patient as high risk for readmission. High-risk patients receive a phone call from a transitional care nurse within 48 hours of discharge.
+
+6. Patient Education
+Discharge instructions are explained using the teach-back method and are provided in the patient's preferred language. Interpreter services are available 24 hours a day, 7 days a week.
+
+7. Escalation
+If a high-risk patient cannot be reached after three call attempts, the case is escalated to the care coordination manager on the same business day.
+
+8. Scope and Exclusions
+This protocol does not apply to patients who leave against medical advice (AMA); those patients follow Protocol CL-DS-07. This protocol also does not apply to patients transferred to another acute care facility.
+
+9. Clinical Decisions
+This protocol governs process only. It does not provide dosing, diagnostic or treatment guidance for individual patients. All clinical decisions remain the responsibility of the treating clinician.
